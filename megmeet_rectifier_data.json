@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "79 days, 1:06:12.09",
-    "last_updated": "22/11/2569 12:49:59"
+    "uptime": "79 days, 1:11:12.15",
+    "last_updated": "22/11/2569 12:54:59"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -28,16 +28,16 @@
   },
   "ac_input": {
     "voltage": 228.6,
-    "current": 6.45,
+    "current": 6.52,
     "frequency": 49.9,
-    "active_power_kw": 1.47,
-    "total_energy_kwh": 18980
+    "active_power_kw": 1.49,
+    "total_energy_kwh": 19082
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 25.88,
-    "load_power_w": 1398,
-    "efficiency_pct": 95.1
+    "load_current": 25.68,
+    "load_power_w": 1387,
+    "efficiency_pct": 93.1
   },
   "modules": [
     {
@@ -45,7 +45,7 @@
       "serial": "1817Z530268254407862",
       "vin": 228.3,
       "vout": 53.8,
-      "iout": 8.81,
+      "iout": 8.82,
       "power": 474,
       "temp": 26.4,
       "status": "Normal"
@@ -53,9 +53,9 @@
     {
       "id": 2,
       "serial": "1817Z530268254407939",
-      "vin": 228,
+      "vin": 227.8,
       "vout": 53.7,
-      "iout": 8.86,
+      "iout": 8.88,
       "power": 476,
       "temp": 26.2,
       "status": "Normal"
@@ -63,10 +63,10 @@
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 228.5,
+      "vin": 228.4,
       "vout": 53.9,
-      "iout": 9,
-      "power": 484,
+      "iout": 8.98,
+      "power": 483,
       "temp": 27,
       "status": "Normal"
     }
@@ -250,34 +250,6 @@
     ]
   },
   "history": [
-    {
-      "time": "12:53",
-      "dt": "11-21 12:53",
-      "ts": 1795240411123,
-      "ac_v": 227.7,
-      "dc_v": 54,
-      "ac_i": 6.46,
-      "dc_i": 26,
-      "mod1_i": 8.86,
-      "mod2_i": 8.87,
-      "mod3_i": 8.88,
-      "ac_p_kw": 1.47,
-      "dc_p_w": 1403
-    },
-    {
-      "time": "12:53",
-      "dt": "11-21 12:53",
-      "ts": 1795240417261,
-      "ac_v": 227.7,
-      "dc_v": 54,
-      "ac_i": 6.51,
-      "dc_i": 25.72,
-      "mod1_i": 8.74,
-      "mod2_i": 8.8,
-      "mod3_i": 8.77,
-      "ac_p_kw": 1.48,
-      "dc_p_w": 1389
-    },
     {
       "time": "12:58",
       "dt": "11-21 12:58",
@@ -8313,6 +8285,34 @@
       "mod3_i": 9,
       "ac_p_kw": 1.47,
       "dc_p_w": 1398
+    },
+    {
+      "time": "12:54",
+      "dt": "11-22 12:54",
+      "ts": 1795326898161,
+      "ac_v": 228.4,
+      "dc_v": 54,
+      "ac_i": 6.52,
+      "dc_i": 25.91,
+      "mod1_i": 8.9,
+      "mod2_i": 8.86,
+      "mod3_i": 8.74,
+      "ac_p_kw": 1.49,
+      "dc_p_w": 1399
+    },
+    {
+      "time": "12:55",
+      "dt": "11-22 12:55",
+      "ts": 1795326904720,
+      "ac_v": 228.6,
+      "dc_v": 54,
+      "ac_i": 6.52,
+      "dc_i": 25.68,
+      "mod1_i": 8.82,
+      "mod2_i": 8.88,
+      "mod3_i": 8.98,
+      "ac_p_kw": 1.49,
+      "dc_p_w": 1387
     }
   ],
   "t3_battery": {
@@ -8328,8 +8328,8 @@
     "status": "Online / Floating",
     "pack_voltage": 54,
     "external_voltage": 54.01,
-    "pack_current": 0.01,
-    "bus_current": 0.01,
+    "pack_current": 0.03,
+    "bus_current": 0.03,
     "soc": 100,
     "soh": 100,
     "cycle_count": 1,
