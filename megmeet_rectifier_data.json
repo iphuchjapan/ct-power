@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "78 days, 20:14:26.63",
-    "last_updated": "22/11/2569 07:58:14"
+    "uptime": "78 days, 20:14:34.13",
+    "last_updated": "22/11/2569 07:58:21"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -27,46 +27,46 @@
     ]
   },
   "ac_input": {
-    "voltage": 229.4,
-    "current": 6.49,
-    "frequency": 49.9,
-    "active_power_kw": 1.49,
+    "voltage": 229.5,
+    "current": 6.53,
+    "frequency": 50.2,
+    "active_power_kw": 1.5,
     "total_energy_kwh": 11800
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 25.88,
+    "load_current": 25.87,
     "load_power_w": 1398,
-    "efficiency_pct": 93.8
+    "efficiency_pct": 93.2
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 229.4,
+      "vin": 229.5,
       "vout": 53.8,
-      "iout": 8.95,
-      "power": 481,
+      "iout": 8.78,
+      "power": 472,
       "temp": 27.4,
       "status": "Normal"
     },
     {
       "id": 2,
       "serial": "1817Z530268254407939",
-      "vin": 228.8,
+      "vin": 229,
       "vout": 53.7,
-      "iout": 8.87,
-      "power": 476,
+      "iout": 8.81,
+      "power": 472,
       "temp": 27.2,
       "status": "Normal"
     },
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 228.9,
+      "vin": 229.5,
       "vout": 53.9,
-      "iout": 8.77,
-      "power": 472,
+      "iout": 8.87,
+      "power": 478,
       "temp": 27.4,
       "status": "Normal"
     }
@@ -142,7 +142,7 @@
   },
   "environment": {
     "cabinet_temp": 24.5,
-    "cabinet_humidity": 76.1
+    "cabinet_humidity": 76.2
   },
   "alarms": {
     "active_count": 0,
@@ -8326,6 +8326,20 @@
       "mod2_i": 8.87,
       "mod3_i": 8.77,
       "ac_p_kw": 1.49,
+      "dc_p_w": 1398
+    },
+    {
+      "time": "07:58",
+      "dt": "11-22 07:58",
+      "ts": 1795309106563,
+      "ac_v": 229.5,
+      "dc_v": 54,
+      "ac_i": 6.53,
+      "dc_i": 25.87,
+      "mod1_i": 8.78,
+      "mod2_i": 8.81,
+      "mod3_i": 8.87,
+      "ac_p_kw": 1.5,
       "dc_p_w": 1398
     }
   ],
