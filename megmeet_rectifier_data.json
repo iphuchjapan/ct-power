@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "84 days, 8:06:43.00",
-    "last_updated": "27/11/2569 19:50:31"
+    "uptime": "84 days, 8:11:41.04",
+    "last_updated": "27/11/2569 19:55:29"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -27,23 +27,23 @@
     ]
   },
   "ac_input": {
-    "voltage": 229.2,
-    "current": 6.7,
+    "voltage": 229.6,
+    "current": 6.77,
     "frequency": 49.9,
-    "active_power_kw": 1.54,
-    "total_energy_kwh": 30682
+    "active_power_kw": 1.55,
+    "total_energy_kwh": 30785
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 27.03,
-    "load_power_w": 1460,
-    "efficiency_pct": 94.8
+    "load_current": 27.09,
+    "load_power_w": 1463,
+    "efficiency_pct": 94.4
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 229,
+      "vin": 229.4,
       "vout": 53.8,
       "iout": 9.25,
       "power": 497,
@@ -53,21 +53,21 @@
     {
       "id": 2,
       "serial": "1817Z530268254407939",
-      "vin": 228.7,
+      "vin": 229.1,
       "vout": 53.7,
-      "iout": 9.28,
-      "power": 498,
+      "iout": 9.21,
+      "power": 495,
       "temp": 27.4,
       "status": "Normal"
     },
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 229,
+      "vin": 229.3,
       "vout": 53.9,
-      "iout": 9.25,
-      "power": 498,
-      "temp": 27.8,
+      "iout": 9.2,
+      "power": 495,
+      "temp": 28,
       "status": "Normal"
     }
   ],
@@ -141,8 +141,8 @@
     ]
   },
   "environment": {
-    "cabinet_temp": 25.3,
-    "cabinet_humidity": 77.5
+    "cabinet_temp": 25.6,
+    "cabinet_humidity": 78.1
   },
   "alarms": {
     "active_count": 0,
@@ -250,34 +250,6 @@
     ]
   },
   "history": [
-    {
-      "time": "19:53",
-      "dt": "11-26 19:53",
-      "ts": 1795697603523,
-      "ac_v": 229.2,
-      "dc_v": 54,
-      "ac_i": 6.8,
-      "dc_i": 27.02,
-      "mod1_i": 9.22,
-      "mod2_i": 9.23,
-      "mod3_i": 9.3,
-      "ac_p_kw": 1.56,
-      "dc_p_w": 1459
-    },
-    {
-      "time": "19:53",
-      "dt": "11-26 19:53",
-      "ts": 1795697609459,
-      "ac_v": 229.1,
-      "dc_v": 54,
-      "ac_i": 6.74,
-      "dc_i": 27.19,
-      "mod1_i": 9.25,
-      "mod2_i": 9.26,
-      "mod3_i": 9.29,
-      "ac_p_kw": 1.54,
-      "dc_p_w": 1469
-    },
     {
       "time": "19:58",
       "dt": "11-26 19:58",
@@ -8313,6 +8285,34 @@
       "mod3_i": 9.25,
       "ac_p_kw": 1.54,
       "dc_p_w": 1460
+    },
+    {
+      "time": "19:55",
+      "dt": "11-27 19:55",
+      "ts": 1795784128792,
+      "ac_v": 229.7,
+      "dc_v": 54,
+      "ac_i": 6.71,
+      "dc_i": 27.18,
+      "mod1_i": 9.24,
+      "mod2_i": 9.24,
+      "mod3_i": 9.28,
+      "ac_p_kw": 1.54,
+      "dc_p_w": 1468
+    },
+    {
+      "time": "19:55",
+      "dt": "11-27 19:55",
+      "ts": 1795784135004,
+      "ac_v": 229.6,
+      "dc_v": 54,
+      "ac_i": 6.77,
+      "dc_i": 27.09,
+      "mod1_i": 9.25,
+      "mod2_i": 9.21,
+      "mod3_i": 9.2,
+      "ac_p_kw": 1.55,
+      "dc_p_w": 1463
     }
   ],
   "t3_battery": {
@@ -8326,10 +8326,10 @@
     "firmware": "V1.00.00.23",
     "mac": "84-13-9F-CB-D1-F0",
     "status": "Online / Floating",
-    "pack_voltage": 54,
-    "external_voltage": 54.01,
-    "pack_current": 0.03,
-    "bus_current": 0.03,
+    "pack_voltage": 53.99,
+    "external_voltage": 54,
+    "pack_current": -0.01,
+    "bus_current": -0.01,
     "soc": 100,
     "soh": 100,
     "cycle_count": 1,
@@ -8337,13 +8337,13 @@
     "cell_temps": [
       25.4,
       25.5,
-      25,
+      25.1,
       24.9
     ],
     "cells": [
       {
         "cell": 1,
-        "voltage": 3.605
+        "voltage": 3.604
       },
       {
         "cell": 2,
@@ -8359,7 +8359,7 @@
       },
       {
         "cell": 5,
-        "voltage": 3.597
+        "voltage": 3.598
       },
       {
         "cell": 6,
@@ -8383,7 +8383,7 @@
       },
       {
         "cell": 11,
-        "voltage": 3.594
+        "voltage": 3.593
       },
       {
         "cell": 12,
@@ -8391,7 +8391,7 @@
       },
       {
         "cell": 13,
-        "voltage": 3.604
+        "voltage": 3.603
       },
       {
         "cell": 14,
