@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "95 days, 11:22:19.59",
-    "last_updated": "08/12/2569 23:06:12"
+    "uptime": "95 days, 11:27:19.55",
+    "last_updated": "08/12/2569 23:11:12"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -27,23 +27,23 @@
     ]
   },
   "ac_input": {
-    "voltage": 228.1,
-    "current": 9.08,
+    "voltage": 228.4,
+    "current": 9.09,
     "frequency": 50,
-    "active_power_kw": 2.07,
-    "total_energy_kwh": 47721
+    "active_power_kw": 2.08,
+    "total_energy_kwh": 47927
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 36.66,
+    "load_current": 36.68,
     "load_power_w": 1979,
-    "efficiency_pct": 95.6
+    "efficiency_pct": 95.1
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 228,
+      "vin": 228.4,
       "vout": 53.8,
       "iout": 12.44,
       "power": 669,
@@ -53,20 +53,20 @@
     {
       "id": 2,
       "serial": "1817Z530268254407939",
-      "vin": 227.6,
+      "vin": 227.5,
       "vout": 53.7,
-      "iout": 12.42,
-      "power": 667,
-      "temp": 28,
+      "iout": 12.45,
+      "power": 669,
+      "temp": 28.2,
       "status": "Normal"
     },
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 228,
+      "vin": 227.8,
       "vout": 53.9,
-      "iout": 12.52,
-      "power": 675,
+      "iout": 12.49,
+      "power": 673,
       "temp": 28.4,
       "status": "Normal"
     }
@@ -141,7 +141,7 @@
     ]
   },
   "environment": {
-    "cabinet_temp": 25.6,
+    "cabinet_temp": 25.5,
     "cabinet_humidity": 78
   },
   "alarms": {
@@ -250,20 +250,6 @@
     ]
   },
   "history": [
-    {
-      "time": "23:11",
-      "dt": "12-06 23:11",
-      "ts": 1796573466019,
-      "ac_v": 227,
-      "dc_v": 54,
-      "ac_i": 9.11,
-      "dc_i": 36.72,
-      "mod1_i": 12.5,
-      "mod2_i": 12.42,
-      "mod3_i": 12.46,
-      "ac_p_kw": 2.07,
-      "dc_p_w": 1982
-    },
     {
       "time": "23:16",
       "dt": "12-06 23:16",
@@ -8312,6 +8298,20 @@
       "mod2_i": 12.42,
       "mod3_i": 12.52,
       "ac_p_kw": 2.07,
+      "dc_p_w": 1979
+    },
+    {
+      "time": "23:11",
+      "dt": "12-08 23:11",
+      "ts": 1796746272378,
+      "ac_v": 228.4,
+      "dc_v": 54,
+      "ac_i": 9.09,
+      "dc_i": 36.68,
+      "mod1_i": 12.44,
+      "mod2_i": 12.45,
+      "mod3_i": 12.49,
+      "ac_p_kw": 2.08,
       "dc_p_w": 1979
     }
   ],
