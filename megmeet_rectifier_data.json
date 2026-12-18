@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "105 days, 8:09:35.13",
-    "last_updated": "18/12/2569 19:53:31"
+    "uptime": "105 days, 8:09:42.23",
+    "last_updated": "18/12/2569 19:53:38"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -35,18 +35,18 @@
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 23.41,
-    "load_power_w": 1265,
-    "efficiency_pct": 94.4
+    "load_current": 23.51,
+    "load_power_w": 1270,
+    "efficiency_pct": 94.8
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 228.7,
+      "vin": 229,
       "vout": 53.8,
-      "iout": 8.03,
-      "power": 432,
+      "iout": 7.99,
+      "power": 430,
       "temp": 29.4,
       "status": "Normal"
     },
@@ -55,15 +55,15 @@
       "serial": "1817Z530268254407939",
       "vin": 228.4,
       "vout": 53.8,
-      "iout": 7.97,
-      "power": 428,
+      "iout": 8.02,
+      "power": 431,
       "temp": 29.2,
       "status": "Normal"
     },
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 228.8,
+      "vin": 228.7,
       "vout": 53.9,
       "iout": 8.02,
       "power": 432,
@@ -142,7 +142,7 @@
   },
   "environment": {
     "cabinet_temp": 27.6,
-    "cabinet_humidity": 81.8
+    "cabinet_humidity": 81.7
   },
   "alarms": {
     "active_count": 0,
@@ -10805,6 +10805,20 @@
       "mod3_i": 8.02,
       "ac_p_kw": 1.34,
       "dc_p_w": 1265
+    },
+    {
+      "time": "19:53",
+      "dt": "12-18 19:53",
+      "ts": 1797598423682,
+      "ac_v": 228.8,
+      "dc_v": 54,
+      "ac_i": 5.85,
+      "dc_i": 23.51,
+      "mod1_i": 7.99,
+      "mod2_i": 8.02,
+      "mod3_i": 8.02,
+      "ac_p_kw": 1.34,
+      "dc_p_w": 1270
     }
   ],
   "t3_battery": {
@@ -10820,8 +10834,8 @@
     "status": "Online / Floating",
     "pack_voltage": 54.03,
     "external_voltage": 54.04,
-    "pack_current": 0.02,
-    "bus_current": 0.02,
+    "pack_current": 0.04,
+    "bus_current": 0.04,
     "soc": 100,
     "soh": 100,
     "cycle_count": 1,
@@ -10851,7 +10865,7 @@
       },
       {
         "cell": 5,
-        "voltage": 3.6
+        "voltage": 3.601
       },
       {
         "cell": 6,
