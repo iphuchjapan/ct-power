@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "105 days, 19:49:30.70",
-    "last_updated": "19/12/2569 07:33:26"
+    "uptime": "105 days, 19:49:46.96",
+    "last_updated": "19/12/2569 07:33:43"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -28,26 +28,26 @@
   },
   "ac_input": {
     "voltage": 226.6,
-    "current": 5.92,
-    "frequency": 50.1,
+    "current": 5.9,
+    "frequency": 49.9,
     "active_power_kw": 1.34,
     "total_energy_kwh": 10043
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 23.27,
-    "load_power_w": 1257,
-    "efficiency_pct": 93.8
+    "load_current": 23.48,
+    "load_power_w": 1268,
+    "efficiency_pct": 94.6
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 226.6,
+      "vin": 226.4,
       "vout": 53.8,
-      "iout": 7.99,
+      "iout": 7.98,
       "power": 429,
-      "temp": 27.4,
+      "temp": 27.2,
       "status": "Normal"
     },
     {
@@ -63,9 +63,9 @@
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 226.6,
+      "vin": 225.9,
       "vout": 53.9,
-      "iout": 7.96,
+      "iout": 7.95,
       "power": 428,
       "temp": 28,
       "status": "Normal"
@@ -141,8 +141,8 @@
     ]
   },
   "environment": {
-    "cabinet_temp": 26.1,
-    "cabinet_humidity": 79
+    "cabinet_temp": 26,
+    "cabinet_humidity": 78.9
   },
   "alarms": {
     "active_count": 0,
@@ -250,34 +250,6 @@
     ]
   },
   "history": [
-    {
-      "time": "07:33",
-      "dt": "12-18 07:33",
-      "ts": 1797554014000,
-      "ac_v": 226.9,
-      "dc_v": 54,
-      "ac_i": 12.42,
-      "dc_i": 49.91,
-      "mod1_i": 16.87,
-      "mod2_i": 16.86,
-      "mod3_i": 16.92,
-      "ac_p_kw": 2.82,
-      "dc_p_w": 2694
-    },
-    {
-      "time": "07:33",
-      "dt": "12-18 07:33",
-      "ts": 1797554021000,
-      "ac_v": 227,
-      "dc_v": 54,
-      "ac_i": 12.34,
-      "dc_i": 49.81,
-      "mod1_i": 16.9,
-      "mod2_i": 16.81,
-      "mod3_i": 16.86,
-      "ac_p_kw": 2.8,
-      "dc_p_w": 2689
-    },
     {
       "time": "07:38",
       "dt": "12-18 07:38",
@@ -12303,6 +12275,20 @@
       "mod3_i": 7.96,
       "ac_p_kw": 1.34,
       "dc_p_w": 1257
+    },
+    {
+      "time": "07:33",
+      "dt": "12-19 07:33",
+      "ts": 1797640428488,
+      "ac_v": 226.6,
+      "dc_v": 54,
+      "ac_i": 5.9,
+      "dc_i": 23.48,
+      "mod1_i": 7.98,
+      "mod2_i": 7.96,
+      "mod3_i": 7.95,
+      "ac_p_kw": 1.34,
+      "dc_p_w": 1268
     }
   ],
   "t3_battery": {
@@ -12316,10 +12302,10 @@
     "firmware": "V1.00.00.23",
     "mac": "84-13-9F-CB-D1-F0",
     "status": "Online / Floating",
-    "pack_voltage": 54,
-    "external_voltage": 54.01,
-    "pack_current": -0.01,
-    "bus_current": -0.01,
+    "pack_voltage": 54.01,
+    "external_voltage": 54.02,
+    "pack_current": 0.15,
+    "bus_current": 0.15,
     "soc": 100,
     "soh": 100,
     "cycle_count": 1,
@@ -12341,23 +12327,23 @@
       },
       {
         "cell": 3,
-        "voltage": 3.601
+        "voltage": 3.602
       },
       {
         "cell": 4,
-        "voltage": 3.607
+        "voltage": 3.608
       },
       {
         "cell": 5,
-        "voltage": 3.598
+        "voltage": 3.599
       },
       {
         "cell": 6,
-        "voltage": 3.585
+        "voltage": 3.586
       },
       {
         "cell": 7,
-        "voltage": 3.611
+        "voltage": 3.612
       },
       {
         "cell": 8,
@@ -12369,15 +12355,15 @@
       },
       {
         "cell": 10,
-        "voltage": 3.59
+        "voltage": 3.591
       },
       {
         "cell": 11,
-        "voltage": 3.594
+        "voltage": 3.595
       },
       {
         "cell": 12,
-        "voltage": 3.596
+        "voltage": 3.597
       },
       {
         "cell": 13,
@@ -12392,8 +12378,8 @@
         "voltage": 3.592
       }
     ],
-    "cell_min": 3.585,
-    "cell_max": 3.611,
+    "cell_min": 3.586,
+    "cell_max": 3.612,
     "cell_delta_mv": 26
   }
 }
