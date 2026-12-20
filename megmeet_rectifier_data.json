@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "107 days, 13:39:19.34",
-    "last_updated": "21/12/2569 01:23:16"
+    "uptime": "107 days, 13:39:22.02",
+    "last_updated": "21/12/2569 01:23:19"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -35,18 +35,18 @@
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 21.49,
-    "load_power_w": 1161,
-    "efficiency_pct": 94.4
+    "load_current": 22.17,
+    "load_power_w": 1198,
+    "efficiency_pct": 97.4
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 229.1,
+      "vin": 229,
       "vout": 53.8,
-      "iout": 7.5,
-      "power": 403,
+      "iout": 7.54,
+      "power": 406,
       "temp": 25.8,
       "status": "Normal"
     },
@@ -55,18 +55,18 @@
       "serial": "1817Z530268254407939",
       "vin": 228.7,
       "vout": 53.7,
-      "iout": 7.49,
-      "power": 402,
+      "iout": 7.46,
+      "power": 400,
       "temp": 25.6,
       "status": "Normal"
     },
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 228.8,
+      "vin": 229.1,
       "vout": 53.9,
-      "iout": 7.46,
-      "power": 401,
+      "iout": 7.77,
+      "power": 418,
       "temp": 25.8,
       "status": "Normal"
     }
@@ -142,7 +142,7 @@
   },
   "environment": {
     "cabinet_temp": 23.5,
-    "cabinet_humidity": 74.2
+    "cabinet_humidity": 74.3
   },
   "alarms": {
     "active_count": 0,
@@ -12359,6 +12359,20 @@
       "mod3_i": 7.46,
       "ac_p_kw": 1.23,
       "dc_p_w": 1161
+    },
+    {
+      "time": "01:23",
+      "dt": "12-21 01:23",
+      "ts": 1797791004238,
+      "ac_v": 229.1,
+      "dc_v": 54,
+      "ac_i": 5.36,
+      "dc_i": 22.17,
+      "mod1_i": 7.54,
+      "mod2_i": 7.46,
+      "mod3_i": 7.77,
+      "ac_p_kw": 1.23,
+      "dc_p_w": 1198
     }
   ],
   "t3_battery": {
@@ -12374,8 +12388,8 @@
     "status": "Online / Floating",
     "pack_voltage": 54.02,
     "external_voltage": 54.03,
-    "pack_current": 0.02,
-    "bus_current": 0.02,
+    "pack_current": 0.03,
+    "bus_current": 0.03,
     "soc": 100,
     "soh": 100,
     "cycle_count": 1,
