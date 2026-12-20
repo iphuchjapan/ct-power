@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "107 days, 14:29:19.51",
-    "last_updated": "21/12/2569 02:13:16"
+    "uptime": "107 days, 14:29:22.17",
+    "last_updated": "21/12/2569 02:13:19"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -27,7 +27,7 @@
     ]
   },
   "ac_input": {
-    "voltage": 230,
+    "voltage": 230.1,
     "current": 5.41,
     "frequency": 49.9,
     "active_power_kw": 1.24,
@@ -35,18 +35,18 @@
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 21.74,
-    "load_power_w": 1175,
-    "efficiency_pct": 94.8
+    "load_current": 21.79,
+    "load_power_w": 1178,
+    "efficiency_pct": 95
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 230.1,
+      "vin": 229.4,
       "vout": 53.8,
-      "iout": 7.24,
-      "power": 389,
+      "iout": 7.79,
+      "power": 419,
       "temp": 26.5,
       "status": "Normal"
     },
@@ -55,18 +55,18 @@
       "serial": "1817Z530268254407939",
       "vin": 229.7,
       "vout": 53.7,
-      "iout": 7.52,
-      "power": 403,
+      "iout": 7.48,
+      "power": 401,
       "temp": 26.2,
       "status": "Normal"
     },
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 229.4,
+      "vin": 229.5,
       "vout": 53.9,
-      "iout": 7.28,
-      "power": 391,
+      "iout": 7.63,
+      "power": 410,
       "temp": 26.5,
       "status": "Normal"
     }
@@ -141,7 +141,7 @@
     ]
   },
   "environment": {
-    "cabinet_temp": 24,
+    "cabinet_temp": 24.1,
     "cabinet_humidity": 75.3
   },
   "alarms": {
@@ -12359,6 +12359,20 @@
       "mod3_i": 7.28,
       "ac_p_kw": 1.24,
       "dc_p_w": 1175
+    },
+    {
+      "time": "02:13",
+      "dt": "12-21 02:13",
+      "ts": 1797794004609,
+      "ac_v": 230.1,
+      "dc_v": 54,
+      "ac_i": 5.41,
+      "dc_i": 21.79,
+      "mod1_i": 7.79,
+      "mod2_i": 7.48,
+      "mod3_i": 7.63,
+      "ac_p_kw": 1.24,
+      "dc_p_w": 1178
     }
   ],
   "t3_battery": {
