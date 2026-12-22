@@ -546,6 +546,49 @@
             border-color: var(--cyan);
             background: var(--bg-card-hover);
         }
+
+        /* 24h Trend Panel & Time Range Buttons */
+        .trend-panel {
+            margin-bottom: 1.25rem;
+        }
+        .time-range-group {
+            display: inline-flex;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2px;
+            gap: 2px;
+        }
+        .time-range-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .time-range-btn:hover { color: var(--text-main); }
+        .time-range-btn.active {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--cyan);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+        }
+        .trend-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .badge-pill {
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
     </style>
 </head>
 <body>
@@ -600,7 +643,7 @@
                 </div>
                 <div class="meta-pill">
                     <span class="meta-label">Last Updated</span>
-                    <span class="meta-val" id="meta-updated">--:--:--</span>
+                    <span class="meta-val" id="meta-updated">--/--/---- --:--:--</span>
                 </div>
                 <div>
                     <button class="btn" onclick="fetchLiveData()">🔄 Refresh</button>
@@ -638,8 +681,8 @@
                     <span class="kpi-unit">A</span>
                 </div>
                 <div class="kpi-sub">
-                    <span>Status: Standby / Float</span>
-                    <span style="color: var(--indigo);">Idle</span>
+                    <span id="kpi-curr-status">Status: Standby / Float</span>
+                    <span id="kpi-curr-badge" style="color: var(--indigo);">Idle</span>
                 </div>
             </div>
 
@@ -657,7 +700,7 @@
                     <div class="soc-bar-fill" id="soc-bar" style="width: 99.95%;"></div>
                 </div>
                 <div class="kpi-sub" style="margin-top: 0.5rem;">
-                    <span>SOH: 100%</span>
+                    <span id="kpi-soh">SOH: 100%</span>
                     <span style="color: var(--green);">Fully Charged</span>
                 </div>
             </div>
@@ -673,8 +716,8 @@
                     <span class="kpi-unit">Ah</span>
                 </div>
                 <div class="kpi-sub">
-                    <span>Cycles: 57 Cycles</span>
-                    <span style="color: var(--cyan);">100% SOH</span>
+                    <span id="kpi-cycles">Cycles: 57 Cycles</span>
+                    <span id="kpi-soh-sub" style="color: var(--cyan);">100% SOH</span>
                 </div>
             </div>
 
@@ -692,6 +735,30 @@
                     <span id="kpi-minmax">Max: 3.329V | Min: 3.327V</span>
                     <span style="color: var(--green);">Excellent</span>
                 </div>
+            </div>
+        </div>
+
+        <!-- 24-Hour Battery Trend Chart (Voltage V & Current A) -->
+        <div class="panel-card trend-panel">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem;">
+                <div>
+                    <h2 class="panel-title">📈 24-Hour Battery Trend (Voltage V & Current A)</h2>
+                </div>
+                <div class="trend-badges">
+                    <div class="time-range-group" id="essks-range-group" title="เลือกช่วงเวลาแสดงผลกราฟ">
+                        <button type="button" class="time-range-btn" data-hours="1" onclick="setTrendRange(1)">1 ชม.</button>
+                        <button type="button" class="time-range-btn" data-hours="3" onclick="setTrendRange(3)">3 ชม.</button>
+                        <button type="button" class="time-range-btn" data-hours="6" onclick="setTrendRange(6)">6 ชม.</button>
+                        <button type="button" class="time-range-btn" data-hours="12" onclick="setTrendRange(12)">12 ชม.</button>
+                        <button type="button" class="time-range-btn active" data-hours="24" onclick="setTrendRange(24)">24 ชม.</button>
+                    </div>
+                    <span class="badge-pill" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);">Volt: <strong id="trend-v-badge">-- V</strong></span>
+                    <span class="badge-pill" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);">Current: <strong id="trend-a-badge">-- A</strong></span>
+                    <span class="badge-pill" id="trend-pts-badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">24h History (0 pts)</span>
+                </div>
+            </div>
+            <div class="chart-box" style="height: 280px;">
+                <canvas id="trendChart"></canvas>
             </div>
         </div>
 
@@ -779,6 +846,8 @@
     <!-- Script -->
     <script>
         let chartInstance = null;
+        let trendChartInstance = null;
+        let selectedTrendHours = 24;
         let currentData = {
             ip: "10.237.77.205",
             pack_voltage: 49.92,
@@ -802,17 +871,193 @@
             cell_delta_mv: 2
         };
 
+        function formatDateTimeDisplay(data) {
+            if (data.last_updated) return data.last_updated;
+            const d = data.updated_at ? new Date(data.updated_at) : new Date();
+            if (isNaN(d.getTime())) return new Date().toLocaleString('th-TH');
+            const pad = n => String(n).padStart(2, '0');
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear() + 543} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        }
+
+        function setTrendRange(hours) {
+            selectedTrendHours = hours;
+            document.querySelectorAll('#essks-range-group .time-range-btn').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.getAttribute('data-hours'), 10) === hours);
+            });
+            updateTrendChart(currentData);
+        }
+
+        function updateTrendChart(data) {
+            const canvas = document.getElementById('trendChart');
+            if (!canvas) return;
+
+            let hist = Array.isArray(data.history) ? data.history.slice() : [];
+            const nowMs = Date.now();
+            const cutoffMs = nowMs - selectedTrendHours * 60 * 60 * 1000;
+            if (hist.length > 0) {
+                const filtered = hist.filter(pt => !pt.ts || pt.ts >= cutoffMs);
+                hist = filtered.length > 0 ? filtered : hist.slice(-1);
+            } else {
+                const d = data.updated_at ? new Date(data.updated_at) : new Date();
+                const pad = n => String(n).padStart(2, '0');
+                hist = [{
+                    ts: d.getTime(),
+                    time: `${pad(d.getHours())}:${pad(d.getMinutes())}`,
+                    dt: `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+                    volt: data.pack_voltage,
+                    curr: data.pack_current
+                }];
+            }
+
+            const labels = hist.map(h => h.dt || h.time || '');
+            const voltData = hist.map(h => Number(h.volt ?? h.pack_voltage ?? 0));
+            const currData = hist.map(h => Number(h.curr ?? h.pack_current ?? 0));
+
+            document.getElementById('trend-v-badge').textContent = (data.pack_voltage ?? 0).toFixed(2) + ' V';
+            document.getElementById('trend-a-badge').textContent = (data.pack_current ?? 0).toFixed(2) + ' A';
+            document.getElementById('trend-pts-badge').textContent = `${selectedTrendHours}h History (${hist.length} pts)`;
+
+            const vMin = Math.min(...voltData);
+            const vMax = Math.max(...voltData);
+            const yVMin = Math.max(38, Math.floor((vMin - 1) * 10) / 10);
+            const yVMax = Math.min(58, Math.ceil((vMax + 1) * 10) / 10);
+
+            const cAbsMax = Math.max(5, ...currData.map(v => Math.abs(v)));
+            const yAMin = Math.floor(-cAbsMax - 2);
+            const yAMax = Math.ceil(cAbsMax + 2);
+
+            if (trendChartInstance) {
+                trendChartInstance.data.labels = labels;
+                trendChartInstance.data.datasets[0].data = voltData;
+                trendChartInstance.data.datasets[1].data = currData;
+                trendChartInstance.options.scales.yV.min = yVMin;
+                trendChartInstance.options.scales.yV.max = yVMax;
+                trendChartInstance.options.scales.yA.min = yAMin;
+                trendChartInstance.options.scales.yA.max = yAMax;
+                trendChartInstance.update('none');
+            } else {
+                trendChartInstance = new Chart(canvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels,
+                        datasets: [
+                            {
+                                label: 'Pack Voltage (V)',
+                                data: voltData,
+                                borderColor: '#38bdf8',
+                                backgroundColor: 'rgba(56, 189, 248, 0.12)',
+                                fill: true,
+                                tension: 0.3,
+                                borderWidth: 2.4,
+                                pointRadius: hist.length > 60 ? 0 : 3,
+                                pointHoverRadius: 5,
+                                yAxisID: 'yV'
+                            },
+                            {
+                                label: 'Pack Current (A)',
+                                data: currData,
+                                borderColor: '#f59e0b',
+                                backgroundColor: 'rgba(245, 158, 11, 0.10)',
+                                fill: false,
+                                tension: 0.3,
+                                borderWidth: 2.2,
+                                pointRadius: hist.length > 60 ? 0 : 3,
+                                pointHoverRadius: 5,
+                                yAxisID: 'yA'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: {
+                                display: true,
+                                labels: { color: '#cbd5e1', usePointStyle: true, font: { size: 12, weight: '600' } }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                                titleColor: '#f8fafc',
+                                bodyColor: '#cbd5e1',
+                                borderColor: 'rgba(56, 189, 248, 0.35)',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { color: 'rgba(255, 255, 255, 0.04)' },
+                                ticks: { color: '#94a3b8', maxTicksLimit: 12, maxRotation: 0 }
+                            },
+                            yV: {
+                                type: 'linear',
+                                position: 'left',
+                                min: yVMin,
+                                max: yVMax,
+                                grid: { color: 'rgba(56, 189, 248, 0.08)' },
+                                ticks: { color: '#38bdf8', callback: v => v.toFixed(1) + ' V' },
+                                title: { display: true, text: 'Voltage (V)', color: '#38bdf8' }
+                            },
+                            yA: {
+                                type: 'linear',
+                                position: 'right',
+                                min: yAMin,
+                                max: yAMax,
+                                grid: { drawOnChartArea: false },
+                                ticks: { color: '#fbbf24', callback: v => v.toFixed(1) + ' A' },
+                                title: { display: true, text: 'Current (A)', color: '#fbbf24' }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
         function updateUI(data) {
             if (data.sys_name) {
                 document.getElementById('meta-sysname').textContent = data.sys_name;
             }
             document.getElementById('kpi-volt').textContent = data.pack_voltage.toFixed(2);
             document.getElementById('kpi-current').textContent = data.pack_current.toFixed(2);
+            if (data.pack_current > 0.05) {
+                document.getElementById('kpi-curr-status').textContent = 'Status: Charging';
+                document.getElementById('kpi-curr-badge').textContent = 'Charging';
+                document.getElementById('kpi-curr-badge').style.color = '#10b981';
+            } else if (data.pack_current < -0.05) {
+                document.getElementById('kpi-curr-status').textContent = 'Status: Discharging';
+                document.getElementById('kpi-curr-badge').textContent = 'Discharge';
+                document.getElementById('kpi-curr-badge').style.color = '#f59e0b';
+            } else {
+                document.getElementById('kpi-curr-status').textContent = 'Status: Standby / Float';
+                document.getElementById('kpi-curr-badge').textContent = 'Idle';
+                document.getElementById('kpi-curr-badge').style.color = 'var(--indigo)';
+            }
+
             document.getElementById('kpi-soc').textContent = data.soc.toFixed(2);
             document.getElementById('soc-bar').style.width = `${Math.min(100, data.soc)}%`;
+            if (data.soh !== undefined) {
+                document.getElementById('kpi-soh').textContent = `SOH: ${data.soh}%`;
+                document.getElementById('kpi-soh-sub').textContent = `${data.soh}% SOH`;
+            }
+            if (data.remain_cap_ah !== undefined) {
+                document.getElementById('kpi-cap').textContent = Number(data.remain_cap_ah).toFixed(1);
+            }
+            if (data.cycle_count !== undefined) {
+                document.getElementById('kpi-cycles').textContent = `Cycles: ${data.cycle_count} Cycles`;
+            }
             document.getElementById('kpi-delta').textContent = data.cell_delta_mv;
             document.getElementById('kpi-minmax').textContent = `Max: ${data.cell_max.toFixed(3)}V | Min: ${data.cell_min.toFixed(3)}V`;
-            document.getElementById('meta-updated').textContent = new Date().toLocaleTimeString();
+            document.getElementById('meta-updated').textContent = formatDateTimeDisplay(data);
+
+            // Update Temperature Probes
+            if (Array.isArray(data.cell_temps)) {
+                if (data.cell_temps[0] !== undefined) document.getElementById('temp-t1').textContent = `${data.cell_temps[0].toFixed(1)} °C`;
+                if (data.cell_temps[1] !== undefined) document.getElementById('temp-t2').textContent = `${data.cell_temps[1].toFixed(1)} °C`;
+                if (data.cell_temps[2] !== undefined) document.getElementById('temp-t3').textContent = `${data.cell_temps[2].toFixed(1)} °C`;
+                if (data.cell_temps[3] !== undefined) document.getElementById('temp-t4').textContent = `${data.cell_temps[3].toFixed(1)} °C`;
+            }
+            if (data.mos_temp !== undefined) document.getElementById('temp-mos').textContent = `${Number(data.mos_temp).toFixed(1)} °C`;
+            if (data.ambient_temp !== undefined) document.getElementById('temp-env').textContent = `${Number(data.ambient_temp).toFixed(1)} °C`;
 
             // Render Cells Matrix
             const container = document.getElementById('cells-container');
@@ -838,7 +1083,8 @@
                 container.appendChild(div);
             });
 
-            // Update Chart
+            // Update 24h Trend Chart & Cell Bar Chart
+            updateTrendChart(data);
             updateChart(data.cells, data.cell_max, data.cell_min);
         }
 
@@ -851,11 +1097,15 @@
                 if (v === minVal) return 'rgba(245, 158, 11, 0.9)';
                 return 'rgba(129, 140, 248, 0.7)';
             });
+            const yMin = Math.max(2.0, Math.floor((minVal - 0.02) * 100) / 100);
+            const yMax = Math.min(3.7, Math.ceil((maxVal + 0.02) * 100) / 100);
 
             if (chartInstance) {
                 chartInstance.data.labels = labels;
                 chartInstance.data.datasets[0].data = values;
                 chartInstance.data.datasets[0].backgroundColor = colors;
+                chartInstance.options.scales.y.min = yMin;
+                chartInstance.options.scales.y.max = yMax;
                 chartInstance.update();
             } else {
                 chartInstance = new Chart(ctx, {
@@ -875,12 +1125,11 @@
                         scales: {
                             x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
                             y: {
-                                min: 3.31,
-                                max: 3.34,
+                                min: yMin,
+                                max: yMax,
                                 grid: { color: 'rgba(255, 255, 255, 0.05)' },
                                 ticks: {
                                     color: '#94a3b8',
-                                    stepSize: 0.005,
                                     callback: v => v.toFixed(3) + ' V'
                                 }
                             }
