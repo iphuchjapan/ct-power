@@ -10,10 +10,10 @@
   "model": "KSPower BSE-BMS (ESSKS-BMS-MIB-32-V1.1)",
   "brand": "Shenzhen Kesheng Power / Union Co.",
   "status": "Online / Normal",
-  "updated_at": "2026-12-23T15:38:54.254Z",
-  "last_updated": "23/12/2569 22:38:54",
+  "updated_at": "2026-12-23T15:43:39.048Z",
+  "last_updated": "23/12/2569 22:43:39",
   "pack_number": 1,
-  "pack_voltage": 50.69,
+  "pack_voltage": 51.5,
   "pack_current": 0,
   "soc": 100,
   "soh": 100,
@@ -22,7 +22,7 @@
   "design_cap_ah": 58,
   "cycle_count": 0,
   "ambient_temp": 26,
-  "mos_temp": 29,
+  "mos_temp": 30,
   "cell_temps": [
     25,
     25,
@@ -32,68 +32,68 @@
   "cells": [
     {
       "cell": 1,
-      "voltage": 3.395
+      "voltage": 3.462
     },
     {
       "cell": 2,
-      "voltage": 3.367
+      "voltage": 3.407
     },
     {
       "cell": 3,
-      "voltage": 3.363
+      "voltage": 3.401
     },
     {
       "cell": 4,
-      "voltage": 3.399
+      "voltage": 3.473
     },
     {
       "cell": 5,
-      "voltage": 3.4
+      "voltage": 3.477
     },
     {
       "cell": 6,
-      "voltage": 3.4
+      "voltage": 3.477
     },
     {
       "cell": 7,
-      "voltage": 3.399
+      "voltage": 3.474
     },
     {
       "cell": 8,
-      "voltage": 3.375
+      "voltage": 3.42
     },
     {
       "cell": 9,
-      "voltage": 3.353
+      "voltage": 3.384
     },
     {
       "cell": 10,
-      "voltage": 3.385
+      "voltage": 3.444
     },
     {
       "cell": 11,
-      "voltage": 3.348
+      "voltage": 3.375
     },
     {
       "cell": 12,
-      "voltage": 3.397
+      "voltage": 3.466
     },
     {
       "cell": 13,
-      "voltage": 3.357
+      "voltage": 3.389
     },
     {
       "cell": 14,
-      "voltage": 3.358
+      "voltage": 3.392
     },
     {
       "cell": 15,
-      "voltage": 3.397
+      "voltage": 3.466
     }
   ],
-  "cell_min": 3.348,
-  "cell_max": 3.4,
-  "cell_delta_mv": 52,
+  "cell_min": 3.375,
+  "cell_max": 3.477,
+  "cell_delta_mv": 102,
   "protections": {
     "cell_uv_prot": "Normal (0)",
     "cell_ov_prot": "Normal (0)",
@@ -116,7 +116,7 @@
     "chg_ot_c": 60,
     "disch_ot_c": 65
   },
-  "bms_status_raw": "0000000000000001",
+  "bms_status_raw": "0000000001000001",
   "history": [
     {
       "ts": 1797954415245,
@@ -15716,6 +15716,32 @@
         3.357,
         3.358,
         3.397
+      ]
+    },
+    {
+      "ts": 1798040619048,
+      "time": "22:43",
+      "dt": "23/12 22:43",
+      "volt": 51.5,
+      "curr": 0,
+      "soc": 100,
+      "delta": 102,
+      "cells": [
+        3.462,
+        3.407,
+        3.401,
+        3.473,
+        3.477,
+        3.477,
+        3.474,
+        3.42,
+        3.384,
+        3.444,
+        3.375,
+        3.466,
+        3.389,
+        3.392,
+        3.466
       ]
     }
   ]
