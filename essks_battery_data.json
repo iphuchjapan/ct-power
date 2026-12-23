@@ -10,10 +10,10 @@
   "model": "KSPower BSE-BMS (ESSKS-BMS-MIB-32-V1.1)",
   "brand": "Shenzhen Kesheng Power / Union Co.",
   "status": "Online / Normal",
-  "updated_at": "2026-12-23T10:43:53.874Z",
-  "last_updated": "23/12/2569 17:43:53",
+  "updated_at": "2026-12-23T10:48:40.536Z",
+  "last_updated": "23/12/2569 17:48:40",
   "pack_number": 1,
-  "pack_voltage": 50.8,
+  "pack_voltage": 50.79,
   "pack_current": 0,
   "soc": 100,
   "soh": 100,
@@ -22,7 +22,7 @@
   "design_cap_ah": 58,
   "cycle_count": 0,
   "ambient_temp": 26,
-  "mos_temp": 29,
+  "mos_temp": 30,
   "cell_temps": [
     25,
     25,
@@ -36,7 +36,7 @@
     },
     {
       "cell": 2,
-      "voltage": 3.373
+      "voltage": 3.372
     },
     {
       "cell": 3,
@@ -44,15 +44,15 @@
     },
     {
       "cell": 4,
-      "voltage": 3.409
+      "voltage": 3.408
     },
     {
       "cell": 5,
-      "voltage": 3.41
+      "voltage": 3.409
     },
     {
       "cell": 6,
-      "voltage": 3.411
+      "voltage": 3.409
     },
     {
       "cell": 7,
@@ -76,7 +76,7 @@
     },
     {
       "cell": 12,
-      "voltage": 3.407
+      "voltage": 3.406
     },
     {
       "cell": 13,
@@ -84,16 +84,16 @@
     },
     {
       "cell": 14,
-      "voltage": 3.363
+      "voltage": 3.362
     },
     {
       "cell": 15,
-      "voltage": 3.406
+      "voltage": 3.405
     }
   ],
   "cell_min": 3.351,
-  "cell_max": 3.411,
-  "cell_delta_mv": 60,
+  "cell_max": 3.409,
+  "cell_delta_mv": 58,
   "protections": {
     "cell_uv_prot": "Normal (0)",
     "cell_ov_prot": "Normal (0)",
@@ -118,32 +118,6 @@
   },
   "bms_status_raw": "0000000000000001",
   "history": [
-    {
-      "ts": 1797936414181,
-      "time": "17:46",
-      "dt": "22/12 17:46",
-      "volt": 50.79,
-      "curr": 0,
-      "soc": 100,
-      "delta": 61,
-      "cells": [
-        3.401,
-        3.37,
-        3.367,
-        3.408,
-        3.411,
-        3.412,
-        3.408,
-        3.379,
-        3.357,
-        3.391,
-        3.351,
-        3.407,
-        3.36,
-        3.362,
-        3.406
-      ]
-    },
     {
       "ts": 1797936714192,
       "time": "17:51",
@@ -12700,6 +12674,32 @@
         3.361,
         3.363,
         3.406
+      ]
+    },
+    {
+      "ts": 1798022920536,
+      "time": "17:48",
+      "dt": "23/12 17:48",
+      "volt": 50.79,
+      "curr": 0,
+      "soc": 100,
+      "delta": 58,
+      "cells": [
+        3.403,
+        3.372,
+        3.369,
+        3.408,
+        3.409,
+        3.409,
+        3.408,
+        3.381,
+        3.357,
+        3.394,
+        3.351,
+        3.406,
+        3.361,
+        3.362,
+        3.405
       ]
     }
   ]
