@@ -10,10 +10,10 @@
   "model": "KSPower BSE-BMS (ESSKS-BMS-MIB-32-V1.1)",
   "brand": "Shenzhen Kesheng Power / Union Co.",
   "status": "Online / Normal",
-  "updated_at": "2026-12-24T01:19:09.780Z",
-  "last_updated": "24/12/2569 08:19:09",
+  "updated_at": "2026-12-24T01:23:52.712Z",
+  "last_updated": "24/12/2569 08:23:52",
   "pack_number": 1,
-  "pack_voltage": 51.02,
+  "pack_voltage": 51,
   "pack_current": 0,
   "soc": 100,
   "soh": 100,
@@ -32,35 +32,35 @@
   "cells": [
     {
       "cell": 1,
-      "voltage": 3.421
+      "voltage": 3.42
     },
     {
       "cell": 2,
-      "voltage": 3.386
+      "voltage": 3.385
     },
     {
       "cell": 3,
-      "voltage": 3.381
+      "voltage": 3.38
     },
     {
       "cell": 4,
-      "voltage": 3.427
+      "voltage": 3.425
     },
     {
       "cell": 5,
-      "voltage": 3.427
-    },
-    {
-      "cell": 6,
-      "voltage": 3.428
-    },
-    {
-      "cell": 7,
       "voltage": 3.426
     },
     {
+      "cell": 6,
+      "voltage": 3.427
+    },
+    {
+      "cell": 7,
+      "voltage": 3.425
+    },
+    {
       "cell": 8,
-      "voltage": 3.396
+      "voltage": 3.395
     },
     {
       "cell": 9,
@@ -68,7 +68,7 @@
     },
     {
       "cell": 10,
-      "voltage": 3.411
+      "voltage": 3.41
     },
     {
       "cell": 11,
@@ -76,24 +76,24 @@
     },
     {
       "cell": 12,
-      "voltage": 3.424
+      "voltage": 3.422
     },
     {
       "cell": 13,
-      "voltage": 3.372
+      "voltage": 3.371
     },
     {
       "cell": 14,
-      "voltage": 3.374
+      "voltage": 3.373
     },
     {
       "cell": 15,
-      "voltage": 3.423
+      "voltage": 3.422
     }
   ],
   "cell_min": 3.358,
-  "cell_max": 3.428,
-  "cell_delta_mv": 70,
+  "cell_max": 3.427,
+  "cell_delta_mv": 69,
   "protections": {
     "cell_uv_prot": "Normal (0)",
     "cell_ov_prot": "Normal (0)",
@@ -118,32 +118,6 @@
   },
   "bms_status_raw": "0000000001000001",
   "history": [
-    {
-      "ts": 1797989017296,
-      "time": "08:23",
-      "dt": "23/12 08:23",
-      "volt": 51,
-      "curr": 0,
-      "soc": 100,
-      "delta": 73,
-      "cells": [
-        3.42,
-        3.383,
-        3.378,
-        3.427,
-        3.429,
-        3.43,
-        3.427,
-        3.393,
-        3.365,
-        3.407,
-        3.357,
-        3.425,
-        3.37,
-        3.371,
-        3.423
-      ]
-    },
     {
       "ts": 1797989317344,
       "time": "08:28",
@@ -19122,6 +19096,32 @@
         3.372,
         3.374,
         3.423
+      ]
+    },
+    {
+      "ts": 1798075432712,
+      "time": "08:23",
+      "dt": "24/12 08:23",
+      "volt": 51,
+      "curr": 0,
+      "soc": 100,
+      "delta": 69,
+      "cells": [
+        3.42,
+        3.385,
+        3.38,
+        3.425,
+        3.426,
+        3.427,
+        3.425,
+        3.395,
+        3.367,
+        3.41,
+        3.358,
+        3.422,
+        3.371,
+        3.373,
+        3.422
       ]
     }
   ]
