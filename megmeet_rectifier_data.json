@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "117 days, 4:07:22.59",
-    "last_updated": "30/12/2569 15:51:24"
+    "uptime": "117 days, 4:12:27.61",
+    "last_updated": "30/12/2569 15:56:39"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -28,46 +28,46 @@
   },
   "ac_input": {
     "voltage": 227.1,
-    "current": 7.62,
+    "current": 7.69,
     "frequency": 50,
-    "active_power_kw": 1.73,
-    "total_energy_kwh": 27673
+    "active_power_kw": 1.74,
+    "total_energy_kwh": 27876
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 30.51,
-    "load_power_w": 1648,
-    "efficiency_pct": 95.3
+    "load_current": 30.57,
+    "load_power_w": 1651,
+    "efficiency_pct": 94.9
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 227.1,
+      "vin": 226.3,
       "vout": 53.8,
-      "iout": 10.47,
-      "power": 563,
-      "temp": 26.5,
+      "iout": 10.41,
+      "power": 560,
+      "temp": 26,
       "status": "Normal"
     },
     {
       "id": 2,
       "serial": "1817Z530268254407939",
-      "vin": 226.7,
+      "vin": 226.5,
       "vout": 53.7,
-      "iout": 10.43,
-      "power": 560,
-      "temp": 26.4,
+      "iout": 10.37,
+      "power": 557,
+      "temp": 25.8,
       "status": "Normal"
     },
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 226.5,
+      "vin": 226.3,
       "vout": 53.9,
-      "iout": 10.53,
-      "power": 568,
-      "temp": 26.5,
+      "iout": 10.48,
+      "power": 565,
+      "temp": 26,
       "status": "Normal"
     }
   ],
@@ -141,8 +141,8 @@
     ]
   },
   "environment": {
-    "cabinet_temp": 23.5,
-    "cabinet_humidity": 74.3
+    "cabinet_temp": 22.8,
+    "cabinet_humidity": 73
   },
   "alarms": {
     "active_count": 0,
@@ -250,20 +250,6 @@
     ]
   },
   "history": [
-    {
-      "time": "15:56",
-      "dt": "12-28 15:56",
-      "ts": 1798448180401,
-      "ac_v": 228.9,
-      "dc_v": 54,
-      "ac_i": 7.53,
-      "dc_i": 30.63,
-      "mod1_i": 10.4,
-      "mod2_i": 10.4,
-      "mod3_i": 10.32,
-      "ac_p_kw": 1.72,
-      "dc_p_w": 1655
-    },
     {
       "time": "16:01",
       "dt": "12-28 16:01",
@@ -8313,6 +8299,20 @@
       "mod3_i": 10.53,
       "ac_p_kw": 1.73,
       "dc_p_w": 1648
+    },
+    {
+      "time": "15:56",
+      "dt": "12-30 15:56",
+      "ts": 1798620999458,
+      "ac_v": 227.1,
+      "dc_v": 54,
+      "ac_i": 7.69,
+      "dc_i": 30.57,
+      "mod1_i": 10.41,
+      "mod2_i": 10.37,
+      "mod3_i": 10.48,
+      "ac_p_kw": 1.74,
+      "dc_p_w": 1651
     }
   ],
   "t3_battery": {
@@ -8326,16 +8326,16 @@
     "firmware": "V1.00.00.23",
     "mac": "84-13-9F-CB-D1-F0",
     "status": "Online / Floating",
-    "pack_voltage": 54,
-    "external_voltage": 54.01,
-    "pack_current": 0.05,
-    "bus_current": 0.05,
+    "pack_voltage": 54.01,
+    "external_voltage": 54.02,
+    "pack_current": 0.04,
+    "bus_current": 0.04,
     "soc": 100,
     "soh": 100,
     "cycle_count": 1,
     "ambient_temp": 30.2,
     "cell_temps": [
-      25.1,
+      25,
       25.3,
       24.7,
       24.6
@@ -8371,7 +8371,7 @@
       },
       {
         "cell": 8,
-        "voltage": 3.602
+        "voltage": 3.603
       },
       {
         "cell": 9,
@@ -8379,7 +8379,7 @@
       },
       {
         "cell": 10,
-        "voltage": 3.593
+        "voltage": 3.594
       },
       {
         "cell": 11,
@@ -8387,7 +8387,7 @@
       },
       {
         "cell": 12,
-        "voltage": 3.598
+        "voltage": 3.599
       },
       {
         "cell": 13,
@@ -8399,13 +8399,13 @@
       },
       {
         "cell": 15,
-        "voltage": 3.594
+        "voltage": 3.595
       }
     ],
     "cell_min": 3.588,
     "cell_max": 3.607,
     "cell_delta_mv": 19,
-    "updated_at": "2026-12-30T15:51:23+07:00",
-    "last_updated": "30/12/2569 15:51:23"
+    "updated_at": "2026-12-30T15:56:34+07:00",
+    "last_updated": "30/12/2569 15:56:34"
   }
 }
