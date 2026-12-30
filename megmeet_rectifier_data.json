@@ -7,8 +7,8 @@
     "firmware": "V2.320241218080000",
     "app_version": "V2.031420",
     "model": "Controller",
-    "uptime": "117 days, 3:37:22.54",
-    "last_updated": "30/12/2569 15:21:24"
+    "uptime": "117 days, 3:42:22.55",
+    "last_updated": "30/12/2569 15:26:36"
   },
   "network": {
     "ipv4": "10.237.77.232",
@@ -27,47 +27,47 @@
     ]
   },
   "ac_input": {
-    "voltage": 227,
-    "current": 7.69,
+    "voltage": 226.6,
+    "current": 7.65,
     "frequency": 50,
-    "active_power_kw": 1.75,
-    "total_energy_kwh": 26857
+    "active_power_kw": 1.74,
+    "total_energy_kwh": 26959
   },
   "dc_system": {
     "bus_voltage": 54,
-    "load_current": 30.7,
+    "load_current": 30.69,
     "load_power_w": 1658,
-    "efficiency_pct": 94.7
+    "efficiency_pct": 95.3
   },
   "modules": [
     {
       "id": 1,
       "serial": "1817Z530268254407862",
-      "vin": 227,
+      "vin": 226.8,
       "vout": 53.8,
       "iout": 10.48,
       "power": 564,
-      "temp": 27.2,
+      "temp": 27,
       "status": "Normal"
     },
     {
       "id": 2,
       "serial": "1817Z530268254407939",
-      "vin": 226.6,
+      "vin": 226.2,
       "vout": 53.7,
-      "iout": 10.45,
-      "power": 561,
-      "temp": 27,
+      "iout": 10.48,
+      "power": 563,
+      "temp": 26.8,
       "status": "Normal"
     },
     {
       "id": 3,
       "serial": "1817Z530268254407857",
-      "vin": 227.1,
+      "vin": 226.2,
       "vout": 53.9,
-      "iout": 10.44,
-      "power": 563,
-      "temp": 27.8,
+      "iout": 10.5,
+      "power": 566,
+      "temp": 27.4,
       "status": "Normal"
     }
   ],
@@ -250,20 +250,6 @@
     ]
   },
   "history": [
-    {
-      "time": "15:26",
-      "dt": "12-28 15:26",
-      "ts": 1798446380533,
-      "ac_v": 226.6,
-      "dc_v": 54,
-      "ac_i": 7.69,
-      "dc_i": 30.52,
-      "mod1_i": 10.45,
-      "mod2_i": 10.5,
-      "mod3_i": 10.5,
-      "ac_p_kw": 1.74,
-      "dc_p_w": 1648
-    },
     {
       "time": "15:31",
       "dt": "12-28 15:31",
@@ -8313,6 +8299,20 @@
       "mod3_i": 10.44,
       "ac_p_kw": 1.75,
       "dc_p_w": 1658
+    },
+    {
+      "time": "15:26",
+      "dt": "12-30 15:26",
+      "ts": 1798619196582,
+      "ac_v": 226.6,
+      "dc_v": 54,
+      "ac_i": 7.65,
+      "dc_i": 30.69,
+      "mod1_i": 10.48,
+      "mod2_i": 10.48,
+      "mod3_i": 10.5,
+      "ac_p_kw": 1.74,
+      "dc_p_w": 1658
     }
   ],
   "t3_battery": {
@@ -8328,14 +8328,14 @@
     "status": "Online / Floating",
     "pack_voltage": 54,
     "external_voltage": 54.01,
-    "pack_current": 0,
-    "bus_current": 0,
+    "pack_current": 0.04,
+    "bus_current": 0.04,
     "soc": 100,
     "soh": 100,
     "cycle_count": 1,
     "ambient_temp": 30.3,
     "cell_temps": [
-      25.2,
+      25.1,
       25.4,
       24.8,
       24.7
@@ -8351,11 +8351,11 @@
       },
       {
         "cell": 3,
-        "voltage": 3.601
+        "voltage": 3.602
       },
       {
         "cell": 4,
-        "voltage": 3.604
+        "voltage": 3.605
       },
       {
         "cell": 5,
@@ -8363,7 +8363,7 @@
       },
       {
         "cell": 6,
-        "voltage": 3.588
+        "voltage": 3.589
       },
       {
         "cell": 7,
@@ -8371,11 +8371,11 @@
       },
       {
         "cell": 8,
-        "voltage": 3.602
+        "voltage": 3.603
       },
       {
         "cell": 9,
-        "voltage": 3.601
+        "voltage": 3.602
       },
       {
         "cell": 10,
@@ -8387,7 +8387,7 @@
       },
       {
         "cell": 12,
-        "voltage": 3.598
+        "voltage": 3.599
       },
       {
         "cell": 13,
@@ -8395,17 +8395,17 @@
       },
       {
         "cell": 14,
-        "voltage": 3.602
+        "voltage": 3.603
       },
       {
         "cell": 15,
         "voltage": 3.594
       }
     ],
-    "cell_min": 3.588,
+    "cell_min": 3.589,
     "cell_max": 3.607,
-    "cell_delta_mv": 19,
-    "updated_at": "2026-12-30T15:21:23+07:00",
-    "last_updated": "30/12/2569 15:21:23"
+    "cell_delta_mv": 18,
+    "updated_at": "2026-12-30T15:26:23+07:00",
+    "last_updated": "30/12/2569 15:26:23"
   }
 }
